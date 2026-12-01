@@ -32,8 +32,8 @@ jobs:
       - name: Verify Cargo.toml version matches the release tag
         run: |
           tag="${{ github.event.release.tag_name }}"
-          crate_version="$(cargo pkgid | sed -E 's/.*#([0-9].*)$/\1/; t; s/.*@([0-9].*)$/\1/')"
-          if [ "$crate_version" != "$tag" ]; then
+          crate_version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          if [ -z "$crate_version" ] || [ "$crate_version" != "$tag" ]; then
             echo "Cargo.toml version ($crate_version) does not match release tag ($tag)"
             exit 1
           fi
