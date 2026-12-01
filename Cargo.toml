@@ -1,0 +1,33 @@
+[package]
+name = "laravel-cloudflare-zero-trust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Security-first Cloudflare Access (Zero Trust) authentication for Laravel for Rust"
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/returnearly/laravel-rust-cloudflare-zero-trust"
+repository = "https://github.com/returnearly/laravel-rust-cloudflare-zero-trust"
+keywords = ["laravel", "cloudflare", "zero-trust", "access", "jwt"]
+categories = ["authentication", "web-programming"]
+authors = ["Tom Schlick <tom@returnearly.net>"]
+
+[dependencies]
+base64 = "0.22"
+hex = "0.4"
+jsonwebtoken = "9"
+laravel-rust = { version = "0.1", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+url = "2"
+
+[dev-dependencies]
+laravel-rust = { version = "0.1", default-features = false }
+rsa = { version = "0.9", features = ["pem"] }
+rand = "0.8"
+
+[lib]
+name = "laravel_cloudflare_zero_trust"
+path = "src/lib.rs"
